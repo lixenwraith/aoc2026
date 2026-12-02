@@ -46,7 +46,6 @@ In this list, the three most common IDs are 76, 57, and 43. Surely, these are th
 
 Analyze your list of IDs. What do you get if you multiply together the three IDs which appear most often?
 
-
 Your puzzle answer was 129518750.
 
 The first half of this puzzle is complete! It provides one gold star: *

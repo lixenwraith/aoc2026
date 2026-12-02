@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"flag"
 	"fmt"
 	"os"
 	"strconv"
@@ -9,32 +10,45 @@ import (
 	"time"
 
 	_ "aoc2026/day1"
+	_ "aoc2026/day2"
 	"aoc2026/plugin"
 )
 
 const dataDirectory = "./inputs"
 
 func main() {
+	dayFlag := flag.Int("day", -1, "day (1-12)")
+	partFlag := flag.Int("part", -1, "part (0=test, 1=part1, 2=part2)")
+	flag.Parse()
+
 	var day, part int
-	s := bufio.NewScanner(os.Stdin)
-
-	fmt.Printf("Enter day (1-12) and part (0=test,1=part1,2=part2) - <day> <part> : ")
-	ok := s.Scan()
-	if !ok {
-		panic(fmt.Errorf("could not read stdin"))
-	}
-
-	args := strings.Split(strings.TrimSpace(s.Text()), " ")
-	var err error
-	if len(args) == 2 {
-		if day, err = strconv.Atoi(args[0]); err != nil {
-			panic(fmt.Errorf("bad day format: %s", red(err.Error())))
+	if *dayFlag != -1 || *partFlag != -1 {
+		if *dayFlag == -1 || *partFlag == -1 {
+			panic(fmt.Errorf("both -day and -part flags must be provided"))
 		}
-		if part, err = strconv.Atoi(args[1]); err != nil {
-			panic(fmt.Errorf("bad part format: %s", red(err.Error())))
-		}
+		day = *dayFlag
+		part = *partFlag
 	} else {
-		panic(fmt.Errorf("need 2 args, got (%s): %v", red(strconv.Itoa(len(args))), args))
+		s := bufio.NewScanner(os.Stdin)
+
+		fmt.Printf("Enter day (1-12) and part (0=test,1=part1,2=part2) - <day> <part> : ")
+		ok := s.Scan()
+		if !ok {
+			panic(fmt.Errorf("could not read stdin"))
+		}
+
+		args := strings.Split(strings.TrimSpace(s.Text()), " ")
+		var err error
+		if len(args) == 2 {
+			if day, err = strconv.Atoi(args[0]); err != nil {
+				panic(fmt.Errorf("bad day format: %s", red(err.Error())))
+			}
+			if part, err = strconv.Atoi(args[1]); err != nil {
+				panic(fmt.Errorf("bad part format: %s", red(err.Error())))
+			}
+		} else {
+			panic(fmt.Errorf("need 2 args, got (%s): %v", red(strconv.Itoa(len(args))), args))
+		}
 	}
 
 	run, ok := plugin.GetFactory(day)

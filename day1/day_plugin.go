@@ -18,6 +18,8 @@ func init() {
 	}
 }
 
+// ---
+
 type entry struct {
 	key   int
 	value int
@@ -26,17 +28,17 @@ type entry struct {
 const topEntries = 3
 
 func Run(part int, input string) (output string, err error) {
-	idList := strings.Fields(input)
-	idCount := len(idList)
-	idMap := make(map[int]int, idCount)
-	entries := make([]entry, 0, idCount)
+	IDList := strings.Fields(input)
+	IDCount := len(IDList)
+	IDMap := make(map[int]int, IDCount)
+	entries := make([]entry, 0, IDCount)
 
-	for i := range idList {
-		k, _ := strconv.Atoi(idList[i])
-		idMap[k]++
+	for i := range IDList {
+		k, _ := strconv.Atoi(IDList[i])
+		IDMap[k]++
 	}
 
-	for k, v := range idMap {
+	for k, v := range IDMap {
 		entries = append(entries, entry{
 			key:   k,
 			value: v,
